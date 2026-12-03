@@ -1,0 +1,2036 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F2F4F6">
+  <meta name="description" content="어려운 명리학 용어를 쉬운 일상 언어로 풀어낸 이철민 님의 토스 스타일 사주 리포트">
+  <title>이철민 님의 쉬운 사주 리포트</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233182F6'/%3E%3Cpath d='M19 16h11v14H19zm15 0h11v20H34zM19 34h11v14H19zm15 6h11v8H34z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    /* =========================================================
+       Toss Design System Tokens & Base Reset
+    ========================================================= */
+    :root {
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --surface-sub: #F9FAFB;
+      --blue: #3182F6;
+      --blue-strong: #1B64DA;
+      --blue-tint: #E8F3FF;
+      --ink: #191F28;
+      --text: #333D4B;
+      --subtext: #6B7684;
+      --muted: #8B95A1;
+      --line: #E5E8EB;
+      --line-soft: #F2F4F6;
+      --red: #F04452;
+      --red-tint: #FFF2F2;
+      --orange: #FF6B00;
+      --orange-tint: #FFF5EB;
+      --green: #00A870;
+      --green-tint: #E8F8F2;
+      --radius-card: 24px;
+      --radius-inner: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.03);
+      --header-h: 58px;
+      --tabs-h: 52px;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + var(--tabs-h) + 16px);
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4, p, ul, ol, blockquote { margin: 0; }
+    h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.025em; }
+    a { color: var(--blue-strong); text-decoration: none; }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(49, 130, 246, 0.45);
+      outline-offset: 2px;
+    }
+    strong { font-weight: 700; color: var(--ink); }
+
+    /* Top Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--blue);
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(229, 232, 235, 0.75);
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      height: var(--header-h);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--blue);
+      display: grid;
+      grid-template-columns: repeat(2, 5px);
+      grid-template-rows: repeat(2, 5px);
+      gap: 3px;
+      align-content: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-icon i {
+      background: #fff;
+      border-radius: 1.5px;
+      display: block;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Spicy Toggle Pill */
+    .spicy-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--subtext);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .spicy-toggle[aria-pressed="true"] {
+      background: var(--red-tint);
+      color: var(--red);
+    }
+    .switch-track {
+      width: 30px;
+      height: 18px;
+      border-radius: 999px;
+      background: #B0B8C1;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .spicy-toggle[aria-pressed="true"] .switch-track { background: var(--red); }
+    .spicy-toggle[aria-pressed="true"] .switch-thumb { transform: translateX(12px); }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg);
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .header-btn:hover { background: #E5E8EB; }
+
+    /* Sticky Horizontal Pill Nav */
+    .pill-nav-wrap {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 90;
+      background: rgba(242, 244, 246, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 232, 235, 0.6);
+    }
+    .pill-nav {
+      max-width: 720px;
+      margin: 0 auto;
+      height: var(--tabs-h);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pill-nav::-webkit-scrollbar { display: none; }
+    .pill-tab {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtext);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .pill-tab:hover { background: #E5E8EB; color: var(--ink); }
+    .pill-tab.active { background: var(--ink); color: #FFFFFF; }
+    .pill-tab.tab-roast.active { background: var(--red); color: #FFFFFF; }
+
+    /* Main Feed */
+    .feed {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Toss Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-dark {
+      background: var(--ink);
+      color: #D1D6DB;
+    }
+    .card-dark h2, .card-dark h3, .card-dark strong { color: #FFFFFF; }
+
+    /* Section Header */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .kicker.spicy { color: #FF7B86; }
+    .section-title {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.35;
+      white-space: pre-line;
+    }
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--subtext);
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+    .card-dark .section-sub { color: #9EA8B3; }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .badge-blue { background: var(--blue-tint); color: var(--blue-strong); }
+    .badge-red { background: var(--red-tint); color: var(--red); }
+    .badge-gray { background: var(--bg); color: var(--subtext); }
+    .badge-green { background: var(--green-tint); color: var(--green); }
+    .badge-dark-red { background: rgba(240, 68, 82, 0.2); color: #FF8A93; }
+
+    /* Inline Term Chip */
+    .term-chip {
+      display: inline;
+      padding: 0 2px;
+      color: var(--blue-strong);
+      font-weight: 700;
+      border-bottom: 1.5px dotted var(--blue);
+      border-radius: 2px;
+      transition: background 0.12s;
+    }
+    .term-chip:hover { background: var(--blue-tint); }
+
+    /* Hide Roast Mode */
+    body.hide-roast .roast-box { display: none !important; }
+
+    /* Hero Section */
+    .hero-title {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      white-space: pre-line;
+      margin-top: 12px;
+    }
+    .hero-desc {
+      margin-top: 14px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .profile-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .profile-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--subtext);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Info & Roast Boxes */
+    .info-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-inner);
+      background: var(--blue-tint);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .info-box-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-strong);
+      margin-bottom: 5px;
+    }
+    .roast-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-inner);
+      background: var(--red-tint);
+      border: 1px solid rgba(240, 68, 82, 0.14);
+    }
+    .roast-box-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 5px;
+    }
+    .roast-box-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #8E1B24;
+      line-height: 1.6;
+    }
+    .roast-box.orange {
+      background: var(--orange-tint);
+      border-color: rgba(255, 107, 0, 0.15);
+    }
+    .roast-box.orange .roast-box-label { color: var(--orange); }
+    .roast-box.orange .roast-box-text { color: #9A3F00; }
+
+    /* 3 Highlight Metrics */
+    .metrics-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .metric-card {
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line-soft);
+    }
+    .metric-label { font-size: 11.5px; font-weight: 600; color: var(--subtext); }
+    .metric-val { font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 4px; line-height: 1.35; }
+    .metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+    /* 4 Pillars Card */
+    .sub-heading {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 26px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .pillar-card {
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 10px 14px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pillar-card.is-me {
+      background: var(--blue-tint);
+      border: 1.5px solid var(--blue);
+    }
+    .me-badge {
+      position: absolute;
+      top: -10px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .pillar-pos { font-size: 11px; font-weight: 600; color: var(--subtext); }
+    .pillar-hanja {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+    .pillar-card.is-me .pillar-hanja { color: var(--blue-strong); }
+    .pillar-kr { font-size: 12.5px; font-weight: 700; color: var(--subtext); margin-bottom: 8px; }
+    .pillar-roles {
+      font-size: 11.5px;
+      color: var(--text);
+      line-height: 1.45;
+      margin-top: auto;
+    }
+
+    /* 5 Elements Bar */
+    .elements-box {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-sub);
+    }
+    .el-bar {
+      display: flex;
+      gap: 4px;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+    .el-bar span { height: 100%; border-radius: 999px; }
+    .el-legend {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    .el-item { display: inline-flex; align-items: center; gap: 5px; }
+    .el-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .el-note { margin-top: 10px; font-size: 12.5px; color: var(--subtext); }
+
+    /* Story Steps (Structure) */
+    .story-steps {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .story-step {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line-soft);
+    }
+    .step-kicker { font-size: 12px; font-weight: 800; color: var(--blue); margin-bottom: 4px; }
+    .story-step h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 8px; }
+    .story-step p { font-size: 14px; color: var(--text); line-height: 1.65; }
+
+    .two-col {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .weapon-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+    }
+    .weapon-card.primary { background: var(--blue-tint); border-color: rgba(49, 130, 246, 0.25); }
+    .weapon-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .weapon-card p { font-size: 13.5px; line-height: 1.6; color: var(--text); }
+
+    /* Self-Check Bar */
+    .self-check-bar {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--blue-tint);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .self-check-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .self-check-title { font-size: 14px; font-weight: 800; color: var(--blue-strong); }
+    .self-check-count {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      background: #fff;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .self-check-msg { font-size: 13px; color: var(--text); font-weight: 500; }
+
+    /* Insight Cards */
+    .card-stack {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insight-card {
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .insight-card.is-checked {
+      border-color: var(--blue);
+      background: #FAFCFF;
+    }
+    .insight-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .insight-head h3 { font-size: 16.5px; font-weight: 800; line-height: 1.4; }
+    .insight-body { font-size: 14px; color: var(--text); line-height: 1.65; }
+    .insight-basis {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--subtext);
+      background: var(--surface-sub);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .falsify-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--subtext);
+    }
+    .me-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .me-btn:hover { background: #E5E8EB; }
+    .me-btn[aria-pressed="true"] {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    /* Clean Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .toss-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+      min-width: 420px;
+    }
+    .toss-table th {
+      background: var(--surface-sub);
+      padding: 11px 14px;
+      font-weight: 700;
+      color: var(--subtext);
+      border-bottom: 1px solid var(--line);
+    }
+    .toss-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .toss-table tr:last-child td { border-bottom: 0; }
+    .toss-table td:first-child { font-weight: 700; color: var(--ink); }
+
+    /* Numbered List */
+    .num-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .num-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .num-badge {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-tint);
+      color: var(--blue-strong);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Year Explorer (2026-2035) */
+    .year-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-top: 12px;
+      scrollbar-width: thin;
+    }
+    .year-chip {
+      flex-shrink: 0;
+      padding: 9px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 64px;
+      transition: all 0.15s;
+    }
+    .year-chip strong { font-size: 14px; font-weight: 800; }
+    .year-chip span { font-size: 11px; color: var(--subtext); margin-top: 1px; }
+    .year-chip[aria-pressed="true"] {
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 4px 12px rgba(49, 130, 246, 0.25);
+    }
+    .year-chip[aria-pressed="true"] strong,
+    .year-chip[aria-pressed="true"] span { color: #fff; }
+
+    .year-panel {
+      margin-top: 4px;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: var(--surface-sub);
+      border: 1px solid var(--line);
+    }
+    .year-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .year-panel-date { font-size: 13px; font-weight: 800; color: var(--blue); }
+    .year-panel h3 { font-size: 19px; font-weight: 800; line-height: 1.4; margin-bottom: 12px; }
+    .year-row { font-size: 14px; line-height: 1.65; margin-bottom: 10px; }
+    .year-action {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid #D4E6FF;
+      font-size: 13.5px;
+      color: var(--blue-strong);
+      line-height: 1.6;
+    }
+    .year-nav {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--subtext);
+    }
+    .year-nav button { padding: 6px 10px; border-radius: 8px; }
+    .year-nav button:not(:disabled):hover { background: var(--line); color: var(--ink); }
+    .year-nav button:disabled { opacity: 0.35; cursor: default; }
+
+    /* Dark Roast TOP 5 */
+    .dark-roast-item {
+      padding: 20px;
+      border-radius: 18px;
+      background: #222B38;
+      border: 1px solid #303D50;
+    }
+    .dark-roast-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dark-roast-item h3 { font-size: 16.5px; font-weight: 800; }
+    .dark-roast-quote {
+      margin-top: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #F2F6FC;
+      line-height: 1.65;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #141B24;
+      border-left: 3px solid var(--red);
+    }
+    .unspoken-card {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #253142;
+      border: 1px solid #364760;
+    }
+    .unspoken-quote {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+    .trap-flow {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trap-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #D1D6DB;
+      background: #222B38;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+    .trap-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(240, 68, 82, 0.22);
+      color: #FF8A93;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Action Checklist */
+    .tracker-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--blue-tint);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .tracker-count { font-size: 22px; font-weight: 800; color: var(--blue-strong); white-space: nowrap; }
+    .tracker-count small { font-size: 13px; color: var(--subtext); font-weight: 600; }
+    .tracker-bar-wrap { flex: 1; }
+    .tracker-bar-label { font-size: 12.5px; font-weight: 700; color: var(--blue-strong); margin-bottom: 6px; }
+    .tracker-bar { height: 8px; border-radius: 999px; background: #CFE2FF; overflow: hidden; }
+    .tracker-bar span { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 999px; transition: width 0.25s ease; }
+
+    .check-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .check-item:hover { border-color: #B4D2FA; background: #FAFCFF; }
+    .check-item.is-done { background: var(--blue-tint); border-color: var(--blue); }
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .check-item.is-done h4 { color: var(--blue-strong); }
+    .check-item p { font-size: 13px; color: var(--subtext); line-height: 1.55; }
+    .tracker-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .reset-btn { color: var(--subtext); font-weight: 600; text-decoration: underline; }
+
+    /* Accordions */
+    .accordion-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .accordion {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .accordion-btn {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .accordion-btn:hover { background: var(--surface-sub); }
+    .accordion-chevron { transition: transform 0.2s; color: var(--muted); flex-shrink: 0; }
+    .accordion-btn[aria-expanded="true"] .accordion-chevron { transform: rotate(180deg); color: var(--blue); }
+    .accordion-panel { padding: 0 20px 20px; border-top: 1px solid var(--line-soft); font-size: 13.5px; line-height: 1.65; }
+    .accordion-panel[hidden] { display: none; }
+
+    .sources-ol {
+      list-style: none;
+      padding: 0;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sources-ol li {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 13px;
+    }
+    .sources-ol li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sources-ol a { font-weight: 700; color: var(--blue-strong); }
+    .sources-ol a:hover { text-decoration: underline; }
+    .source-type {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--blue-tint);
+      color: var(--blue-strong);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .source-note { color: var(--subtext); margin-top: 4px; font-size: 12.5px; }
+
+    /* Bottom Sheet Glossary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 31, 40, 0.55);
+      z-index: 250;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 22px 22px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+      transform: translateY(20px);
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .modal-backdrop.open .modal-sheet { transform: translateY(0); }
+    .modal-kicker { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+    .modal-title { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+    .modal-desc { font-size: 14.5px; color: var(--text); line-height: 1.65; }
+    .modal-analogy {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--blue-tint);
+      color: var(--blue-strong);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .modal-chips {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .modal-chip {
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--subtext);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .modal-chip.active { background: var(--blue); color: #fff; }
+    .modal-close {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .modal-close:hover { background: var(--blue-strong); }
+
+    /* Footer, Toast, Back-to-Top */
+    .footer {
+      text-align: center;
+      padding: 18px 16px 48px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    .footer-brand { font-size: 14px; font-weight: 800; color: var(--subtext); margin-bottom: 4px; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 300;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+    }
+    .toast[hidden] { display: none; }
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .card { padding: 24px 18px; border-radius: 22px; }
+      .hero-title { font-size: 26px; }
+      .section-title { font-size: 22px; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .hide-xs { display: none; }
+    }
+    @media (min-width: 601px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      .top-header, .pill-nav-wrap, .progress-bar, .me-btn, .back-top, .toast, .modal-backdrop, .year-nav, .reset-btn { display: none !important; }
+      body { background: #fff; font-size: 10pt; }
+      .feed { max-width: none; padding: 0; gap: 12px; }
+      .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; padding: 18px; }
+      .card-dark { background: #191F28 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .accordion-panel[hidden] { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
+
+  <!-- Sticky Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="#summary" class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>이철민 님의 쉬운 사주</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="spicy-toggle" class="spicy-toggle" aria-pressed="true" aria-label="매운맛 모드 켜고 끄기">
+          <span>🌶️ <span class="hide-xs">매운맛</span></span>
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </button>
+        <button type="button" id="glossary-open-btn" class="header-btn" aria-label="10초 용어 사전 열기">
+          📖 <span class="hide-xs">용어사전</span>
+        </button>
+        <button type="button" id="print-btn" class="header-btn" aria-label="인쇄 또는 PDF 저장">
+          🖨️ <span class="hide-xs">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Horizontal Pill Navigation -->
+  <nav class="pill-nav-wrap" aria-label="리포트 목차">
+    <div class="pill-nav" id="pill-nav">
+      <a href="#summary" class="pill-tab active">한눈에 보기</a>
+      <a href="#structure" class="pill-tab">내 사주 원리</a>
+      <a href="#personality" class="pill-tab">성격 8가지</a>
+      <a href="#relationships" class="pill-tab">연애·관계</a>
+      <a href="#career" class="pill-tab">돈·커리어</a>
+      <a href="#timing" class="pill-tab">10년 흐름</a>
+      <a href="#roast" class="pill-tab tab-roast">매운맛 TOP5</a>
+      <a href="#action" class="pill-tab">실천 5가지</a>
+      <a href="#deepdive" class="pill-tab">검증·출처</a>
+    </div>
+  </nav>
+
+  <main class="feed">
+    <!-- =========================================================
+         1. HERO & 한눈에 보기 (#summary)
+    ========================================================= -->
+    <section class="card" id="summary" aria-labelledby="hero-title">
+      <span class="badge badge-blue">이철민 님의 쉬운 사주 리포트 · 2026.12.03 기준</span>
+      <h1 id="hero-title" class="hero-title">인정은 받고 싶고,
+수정은 싫다면.</h1>
+      <p class="hero-desc">
+        자기 확신도 강하고 설명하는 힘도 충분해요. 그 뛰어난 능력이 진짜 결과를 만들고 있는지, 아니면 그럴듯한 변명을 만들고 있는지 쉽게 풀어봤어요.
+      </p>
+
+      <div class="profile-chips">
+        <span class="profile-chip">음력 1986.02.13 (양력 3.22)</span>
+        <span class="profile-chip">밤 12시(자정)</span>
+        <span class="profile-chip">경기도 수원</span>
+        <span class="profile-chip">남성</span>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">잠깐! 자정 출생이라 확인한 점</div>
+        밤 12시(00:00)에 태어나셔서 한국 표준시 기준인 <strong>을축일·병자시</strong>로 분석했어요. 수원의 실제 태양 위치(<button type="button" class="term-chip" data-term="진태양시·야자시">진태양시</button>)로 보면 밤 11시 21분경이라, 날짜 변경 기준에 따라 다른 사주(갑자일)가 나오는 학파도 있어요. 자세한 계산 비교는 맨 아래 '검증·출처'에 투명하게 공개해 두었어요.
+      </div>
+
+      <div class="roast-box">
+        <div class="roast-box-label">🌶️ 한 줄 팩트폭격</div>
+        <p class="roast-box-text">"고치면 끝날 일을 '내가 왜 안 고쳐도 되는지' 설명하기 시작할 때, 당신의 강점이 스스로의 발목을 잡는다."</p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">나의 기본 캐릭터</div>
+          <div class="metric-val">강한 봄나무 (을목·건록)</div>
+          <div class="metric-sub">부드러워 보이지만 뿌리가 단단한 주관파</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">지금 10년 흐름</div>
+          <div class="metric-val">을미(乙未) 대운</div>
+          <div class="metric-sub">2021.01 ~ 2031.01 · 다음은 병신 대운</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">가장 큰 고민 포인트</div>
+          <div class="metric-val">표현력 × 까다로운 기준</div>
+          <div class="metric-sub">내 방식대로 말하기와 외부 평가 사이의 줄다리기</div>
+        </div>
+      </div>
+
+      <!-- 4 Pillars -->
+      <h2 class="sub-heading">
+        <span>내 사주 8글자 쉽게 보기</span>
+        <span style="font-size:12px; font-weight:600; color:var(--muted);">년 · 월 · 일 · 시</span>
+      </h2>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-pos">어린 시절·배경 (년주)</span>
+          <span class="pillar-hanja">丙寅</span>
+          <span class="pillar-kr">병인</span>
+          <div class="pillar-roles">丙 상관(표현·아이디어)<br>寅 겁재(동료·경쟁)</div>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-pos">사회·직장 무기 (월주)</span>
+          <span class="pillar-hanja">辛卯</span>
+          <span class="pillar-kr">신묘</span>
+          <div class="pillar-roles">辛 편관(까다로운 기준)<br>卯 비견(단단한 뿌리)</div>
+        </article>
+        <article class="pillar-card is-me">
+          <span class="me-badge">나</span>
+          <span class="pillar-pos">진짜 나 (일주)</span>
+          <span class="pillar-hanja">乙丑</span>
+          <span class="pillar-kr">을축</span>
+          <div class="pillar-roles">乙 일간(나 자신)<br>丑 편재(현실 결과·수익)</div>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-pos">말년·내면 무기 (시주)</span>
+          <span class="pillar-hanja">丙子</span>
+          <span class="pillar-kr">병자</span>
+          <div class="pillar-roles">丙 상관(두 번째 스피커)<br>子 편인(자료 해석·공부)</div>
+        </article>
+      </div>
+
+      <!-- 5 Elements Bar -->
+      <div class="elements-box">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <strong style="font-size:14px;">오행 겉글자 분포</strong>
+          <span style="font-size:12px; color:var(--muted);">8글자 단순 개수</span>
+        </div>
+        <div class="el-bar" aria-label="목 3, 화 2, 토 1, 금 1, 수 1">
+          <span style="flex:3; background:#00A870;"></span>
+          <span style="flex:2; background:#F47755;"></span>
+          <span style="flex:1; background:#D4A13E;"></span>
+          <span style="flex:1; background:#8B95A1;"></span>
+          <span style="flex:1; background:#3182F6;"></span>
+        </div>
+        <div class="el-legend">
+          <span class="el-item"><i class="el-dot" style="background:#00A870"></i>목(나무) <b>3</b></span>
+          <span class="el-item"><i class="el-dot" style="background:#F47755"></i>화(불) <b>2</b></span>
+          <span class="el-item"><i class="el-dot" style="background:#D4A13E"></i>토(흙) <b>1</b></span>
+          <span class="el-item"><i class="el-dot" style="background:#8B95A1"></i>금(쇠) <b>1</b></span>
+          <span class="el-item"><i class="el-dot" style="background:#3182F6"></i>수(물) <b>1</b></span>
+        </div>
+        <p class="el-note">5가지 기운이 골고루 다 있어요! 단, 글자 개수만으로 강약을 따지지는 않아요.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. 내 사주 작동 원리 (#structure)
+    ========================================================= -->
+    <section class="card" id="structure" aria-labelledby="structure-title">
+      <p class="kicker">01 · 내 사주 원리</p>
+      <h2 id="structure-title" class="section-title">부드러운 풀 같지만,
+속은 엄청 단단한 봄나무예요</h2>
+
+      <div class="story-steps">
+        <div class="story-step">
+          <div class="step-kicker">STEP 1 · 단단한 내면 엔진</div>
+          <h3><button type="button" class="term-chip" data-term="건록·신강">건록 · 신강</button> 구조</h3>
+          <p>흔히 <button type="button" class="term-chip" data-term="을목">을목</button>을 연약한 풀이나 꽃에 비유해서 소심하다고 오해하곤 해요. 하지만 이철민 님은 봄날 한가운데(묘월)에 자기 뿌리를 단단히 내린 구조예요. 남 눈치 보며 휘둘리기보다 자기만의 기준과 버티는 힘이 훨씬 강해요.</p>
+        </div>
+        <div class="story-step">
+          <div class="step-kicker">STEP 2 · 스피커 2개 vs 심사위원 1명</div>
+          <h3><button type="button" class="term-chip" data-term="상관">상관</button> 2개 × <button type="button" class="term-chip" data-term="편관(칠살)">편관(칠살)</button> 1개</h3>
+          <p>생각을 밖으로 꺼내고 개선안을 제시하는 힘(병화 상관)이 두 개나 떠 있어요. 동시에 옆에서 '이거 기준 통과했어?'라고 까다롭게 체크하는 평가자(신금 편관)도 같이 있어요. 그래서 내 방식대로 멋지게 표현하고 싶은데, 외부의 기준과 자꾸 신경전을 벌이기 쉬워요.</p>
+        </div>
+        <div class="story-step">
+          <div class="step-kicker">STEP 3 · 결과물과 돈 챙기기</div>
+          <h3>안쪽에 숨은 <button type="button" class="term-chip" data-term="편재(재성)">재성</button></h3>
+          <p>기획하고 말하는 능력은 겉으로 훤히 드러나 있는데, 실제 수익·납품·정산(재성)은 안쪽(지장간)에 숨어 있어요. 돈이 없다는 뜻이 전혀 아니에요! 다만 '말 잘하고 기획 잘했으니 알아서 돈 되겠지'가 아니라, <strong>가격·마감·정산 시스템을 일부러 붙여야</strong> 내 몫이 남는다는 뜻이에요.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">내 사주에 도움이 되는 무기 (용신 쉽게 풀기)</h3>
+      <div class="two-col">
+        <div class="weapon-card primary">
+          <h4>🔥 우선 쓸 무기 (화 · 토)</h4>
+          <p><strong>불(火)로 끝까지 완성하고, 흙(土)으로 정산하세요.</strong> 이미 말과 아이디어는 충분하니 더 크게 떠들기보다 '끝까지 완성하기'에 쓰고, 가격·마감·납품이라는 현실 기준을 붙일 때 가장 빛나요.</p>
+        </div>
+        <div class="weapon-card">
+          <h4>⚖️ 조절해서 쓸 무기 (금 · 수)</h4>
+          <p><strong>쇠(金)는 품질 기준, 물(水)은 공부예요.</strong> 까다로운 기준은 내 실력을 높이는 도구로 쓰고, 자료 조사와 공부는 '실행을 미루는 핑계'가 되지 않게 선을 그어야 해요.</p>
+        </div>
+      </div>
+
+      <div class="roast-box orange">
+        <div class="roast-box-label">🌶️ 용신 팩트폭격</div>
+        <p class="roast-box-text">당신에게 필요한 건 행운의 파란색 지갑이 아니다. 해석을 아무리 정교하게 꾸며도, 납기와 정산을 못 지키면 용신은 일을 대신해 주지 않는다.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 성격 팩트폭격 8가지 (#personality)
+    ========================================================= -->
+    <section class="card" id="personality" aria-labelledby="personality-title">
+      <p class="kicker">02 · 성격 8가지</p>
+      <h2 id="personality-title" class="section-title">인정은 받고 싶은데,
+수정은 얼마나 잘하시나요?</h2>
+      <p class="section-sub">사주 구조를 일상 행동으로 번역한 8가지 가설이에요. 과학적 성격검사가 아니니, 읽어보고 진짜 나랑 비슷한 것만 콕콕 눌러 체크해 보세요!</p>
+
+      <div class="self-check-bar" aria-live="polite">
+        <div class="self-check-top">
+          <span class="self-check-title">🙋‍♂️ 성격 팩트폭격 자가점검</span>
+          <span class="self-check-count" id="self-check-count">8개 중 0개 공감했어요</span>
+        </div>
+        <p class="self-check-msg" id="self-check-msg">오, 의외로 사주 가설과 다른 편이시네요! 안 맞는 건 과감히 패스하세요.</p>
+      </div>
+
+      <div class="card-stack" id="personality-list"></div>
+    </section>
+
+    <!-- =========================================================
+         4. 연애와 인간관계 (#relationships)
+    ========================================================= -->
+    <section class="card" id="relationships" aria-labelledby="rel-title">
+      <p class="kicker">03 · 연애·관계</p>
+      <h2 id="rel-title" class="section-title">상대를 이해하는 것과,
+설득해서 고치는 건 달라요</h2>
+
+      <div class="info-box">
+        사주에 <button type="button" class="term-chip" data-term="편재(재성)">편재</button>가 있다고 배우자 성향이나 결혼 결과를 단정하는 건 근거 없는 속설이에요. 아래는 가까운 관계에서 생기기 쉬운 '대화 습관' 점검 포인트예요.
+      </div>
+
+      <div class="card-stack" id="rel-list"></div>
+
+      <h3 class="sub-heading">끌리는 사람 vs 오래 편한 사람</h3>
+      <div class="table-wrap">
+        <table class="toss-table">
+          <thead><tr><th>끌리는 사람 (가설)</th><th>실제로 오래 편한 사람 (체크포인트)</th></tr></thead>
+          <tbody>
+            <tr><td>말이 잘 통하고 반응이 빠른 사람</td><td>불편한 얘기도 끝까지 듣고, 서로의 말을 고칠 수 있는가</td></tr>
+            <tr><td>능력 있고 자기 세계가 분명한 사람</td><td>의견이 갈릴 때 한쪽이 굴복하지 않고 합의가 가능한가</td></tr>
+            <tr><td>내 아이디어를 크게 인정하는 사람</td><td>칭찬이 줄어도 상대를 존중하고 관계의 가치를 유지하는가</td></tr>
+            <tr><td>새로운 경험과 활동을 함께할 사람</td><td>시간·생활비·각자의 회복 시간에 대한 운영 합의가 있는가</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box" style="margin-top:16px;">
+        <div class="info-box-title">✨ 가장 먼저 바꿀 말버릇</div>
+        설명을 시작하기 전에 딱 한 마디만 물어보세요.<br>
+        <strong>"지금은 그냥 들어주길 원해, 같이 해결책을 찾길 원해?"</strong>
+        <p style="margin-top:8px; font-size:13px; color:var(--subtext);">· 친구: 조언이 요청된 건지 먼저 확인하기 · 가족: 잘해주려는 의도보다 상대 권한 존중하기 · 직장: 사람 평가와 일의 문제 분리하기</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. 돈과 커리어 (#career)
+    ========================================================= -->
+    <section class="card" id="career" aria-labelledby="career-title">
+      <p class="kicker">04 · 돈·커리어</p>
+      <h2 id="career-title" class="section-title">재능을 진짜 돈으로 바꾸려면,
+가격과 마감표를 붙여야 해요</h2>
+      <p class="section-sub">생각을 꺼내어 제안하는 힘(<button type="button" class="term-chip" data-term="상관">상관</button>)은 확실해요. 이걸 수익(<button type="button" class="term-chip" data-term="편재(재성)">재성</button>)으로 연결하는 '마지막 한 걸음'만 챙기면 돼요.</p>
+
+      <div class="card-stack" id="career-list"></div>
+
+      <h3 class="sub-heading">잘 맞는 환경 vs 주의할 환경</h3>
+      <div class="table-wrap">
+        <table class="toss-table">
+          <thead><tr><th>업무 환경</th><th>체크할 조건</th></tr></thead>
+          <tbody>
+            <tr><td>기획·교육·콘텐츠·제품 개선</td><td>표현력과 판단력을 함께 쓰기 좋음. 실제 고객 수요와 완성물이 핵심.</td></tr>
+            <tr><td>조직 내 자율 전문직</td><td>방법의 자율성과 외부 기준을 함께 둘 수 있음. 결정권·납기·평가지표가 명확해야 함.</td></tr>
+            <tr><td>단순 반복 지시형</td><td>자기 기준과 마찰 가능. 다만 실제 적응 경험이 좋다면 사주보다 경험을 우선.</td></tr>
+            <tr><td>1인 독립·사업</td><td>자율성은 좋으나 기획자 역할과 운영·정산 역할을 일정이나 사람으로 분리해야 함.</td></tr>
+            <tr><td>구두 약속 동업</td><td>몫과 결정권 기준이 어긋나기 쉬움. 일·권한·보상·중단 조건을 시작 전 문서화 필수.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">성취를 높이는 5가지 운영 규칙</h3>
+      <ol class="num-list">
+        <li><span class="num-badge">1</span><span><strong>한 번에 대표 결과물 하나.</strong> 다음 4주 안에 누가 무엇을 쓸지 정하고 새 아이디어는 다음으로 넘겨요.</span></li>
+        <li><span class="num-badge">2</span><span><strong>시작 전에 완료 정의하기.</strong> 최소 기능·검수 기준·마감일을 적고 중간 개선은 납기 뒤로 미뤄요.</span></li>
+        <li><span class="num-badge">3</span><span><strong>반응과 대가 따로 기록하기.</strong> 칭찬·문의와 실제 입금·재구매를 다른 칸에 적어요.</span></li>
+        <li><span class="num-badge">4</span><span><strong>비판의 첫 응답 바꾸기.</strong> "어떤 결과가 달라져야 하나요?"를 먼저 묻고 설명은 그다음에 해요.</span></li>
+        <li><span class="num-badge">5</span><span><strong>협업 권한 명시하기.</strong> 맡긴 범위에서는 취향 차이만으로 일을 도로 뺏어오지 않아요.</span></li>
+      </ol>
+    </section>
+
+    <!-- =========================================================
+         6. 10년 흐름 & 연도별 가이드 (#timing)
+    ========================================================= -->
+    <section class="card" id="timing" aria-labelledby="timing-title">
+      <p class="kicker">05 · 10년 흐름</p>
+      <h2 id="timing-title" class="section-title">운이 오길 기다리기보다,
+시기마다 조심할 실수를 줄여요</h2>
+      <p class="section-sub">현재와 다음 <button type="button" class="term-chip" data-term="대운·세운">대운</button>의 분위기, 그리고 2026~2035년 연도별 점검 포인트를 정리했어요.</p>
+
+      <div class="two-col" style="margin-top:18px;">
+        <div class="weapon-card primary">
+          <span class="badge badge-blue" style="margin-bottom:6px;">지금 시기 · 2021.01 ~ 2031.01</span>
+          <h4>을미(乙未) 대운</h4>
+          <p>내 방식대로 판을 키우고 싶은 욕구와 이미 약속한 일·생활·돈의 조건이 부딪히기 쉬워요. 내 계획이 커질 때 가까운 사람의 시간과 비용을 당연하게 쓰고 있지 않은지 꼭 점검하세요.</p>
+        </div>
+        <div class="weapon-card">
+          <span class="badge badge-gray" style="margin-bottom:6px;">다음 시기 · 2031.01 ~ 2041.01</span>
+          <h4>병신(丙申) 대운</h4>
+          <p>외부 노출과 표현이 더 커지면서 동시에 계약·품질·책임의 무게가 제대로 붙어요. 새 분야나 협업 기회가 열릴 수 있지만, 말빨보다 문서화와 납품 기준이 승부를 갈라요.</p>
+        </div>
+      </div>
+
+      <div class="roast-box orange">
+        <div class="roast-box-label">🌶️ 을미 대운 한 마디</div>
+        <p class="roast-box-text">당신 계획이 커질 때마다 가까운 사람의 일정이 자동으로 희생된다면, 그건 대운이 크게 온 게 아니라 당신이 비용을 남에게 넘긴 거다.</p>
+      </div>
+
+      <h3 class="sub-heading">
+        <span>📅 2026~2035 연도별 가이드</span>
+        <span style="font-size:12px; font-weight:600; color:var(--muted);">각 해 입춘 기준</span>
+      </h3>
+      <div class="year-strip" id="year-strip" role="group" aria-label="연도 선택"></div>
+      <div class="year-panel" id="year-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- =========================================================
+         7. 가장 매운 독설 TOP 5 (#roast) — Dark Card
+    ========================================================= -->
+    <section class="card card-dark" id="roast" aria-labelledby="roast-title">
+      <p class="kicker spicy">🌶️ HARD ROAST 10/10</p>
+      <h2 id="roast-title" class="section-title">문제를 알아보는 눈이,
+자기변명의 변호사가 될 때</h2>
+      <p class="section-sub">아래 5가지는 실제로 내 모습과 겹칠 때만 유효해요. 아니면 웃고 넘기세요!</p>
+
+      <div class="card-stack" id="dark-roast-list"></div>
+
+      <div class="unspoken-card">
+        <span class="badge badge-dark-red">💬 남들이 직접 말하기 어려운 한마디</span>
+        <p class="unspoken-quote">"네가 틀렸다는 얘기가 아니라, 네 설명을 끝까지 듣고 나면 내 의견이 들어갈 자리가 없다는 얘기야."</p>
+      </div>
+
+      <h3 style="font-size:16.5px; font-weight:800; margin-top:24px;">🔄 반복되기 쉬운 5단계 함정</h3>
+      <div class="trap-flow">
+        <div class="trap-step"><span class="trap-num">1</span><span>새 문제를 발견하고 해결 방향을 빠르게 제시한다.</span></div>
+        <div class="trap-step"><span class="trap-num">2</span><span>상대가 일정·비용·수정 요구를 내놓는다.</span></div>
+        <div class="trap-step"><span class="trap-num">3</span><span>그 요구가 내 아이디어의 수준을 못 알아보는 것 같다.</span></div>
+        <div class="trap-step"><span class="trap-num">4</span><span>결과를 고치는 대신 설명을 늘리거나 새 방식으로 갈아탄다.</span></div>
+        <div class="trap-step"><span class="trap-num">5</span><span>끝난 일보다 가능성만 늘고, 주변은 다음 약속을 조심스레 듣는다.</span></div>
+      </div>
+
+      <div class="dark-roast-quote roast-box" style="margin-top:20px; background:#0F151D; border:1px solid #303D50; border-left:3px solid var(--red);">
+        "모든 피로를 남이 당신을 몰라주는 탓으로 돌리지 마라. 남이 알아볼 수 있는 결과를 내놓으라는 요구까지 '나를 몰라줘서'로 번역할 때, 그때부터 당신은 혼자서 자기 인생의 난도를 올리는 거다."
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. 최종 요약 & 실천 5가지 (#action)
+    ========================================================= -->
+    <section class="card" id="action" aria-labelledby="action-title">
+      <p class="kicker">07 · 실천 5가지</p>
+      <h2 id="action-title" class="section-title">사주가 아니라,
+반복 습관을 고쳐야 결과가 바뀌어요</h2>
+
+      <div class="two-col" style="margin-top:18px;">
+        <div class="weapon-card">
+          <h4 style="color:var(--blue-strong);">✨ 핵심 장점 3가지</h4>
+          <ul style="padding-left:16px; font-size:13.5px; display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+            <li>외부 분위기에 흔들리지 않는 단단한 자기 기준</li>
+            <li>생각을 설명·제안·산출로 꺼내는 뛰어난 표현력</li>
+            <li>표현·기준·학습·결과 재료가 골고루 갖춰진 구조</li>
+          </ul>
+        </div>
+        <div class="weapon-card">
+          <h4 style="color:var(--red);">⚠️ 주의할 약점 5가지</h4>
+          <ul style="padding-left:16px; font-size:13.5px; display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+            <li>반례가 나와도 설명만 늘고 결정이 안 바뀜</li>
+            <li>수정 요구 시 평가자의 자격부터 따지는 방어심</li>
+            <li>기획·발표와 실제 납품·정산 사이의 간극</li>
+            <li>협업 시 상대의 다른 방식을 허용 못 하는 통제</li>
+            <li>결과 공개 시점마다 준비 단계를 새로 여는 습관</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box" style="background:var(--orange-tint); color:#8A3900;">
+        <div class="info-box-title" style="color:var(--orange);">⚠️ 가장 경계할 습관</div>
+        <strong>수정해야 할 행동을 더 정교한 설명으로 방어하는 습관</strong> — 스스로 납득할 논리를 계속 만들어 피드백이 들어올 문을 닫아버리는 것이 능력 부족보다 훨씬 위험해요.
+      </div>
+
+      <!-- Interactive Checklist -->
+      <div class="tracker-box">
+        <div class="tracker-count"><span id="action-done">0</span><small> / 5 실천 중</small></div>
+        <div class="tracker-bar-wrap">
+          <div class="tracker-bar-label">4주 동안 직접 실험해 볼 5가지 약속</div>
+          <div class="tracker-bar"><span id="action-bar"></span></div>
+        </div>
+      </div>
+      <div class="check-list" id="action-list"></div>
+      <div class="tracker-foot">
+        <span>체크한 내용은 이 브라우저에 자동 저장돼요.</span>
+        <button type="button" id="reset-actions" class="reset-btn">체크 초기화</button>
+      </div>
+
+      <div class="roast-box" style="margin-top:20px;">
+        <div class="roast-box-label">🌶️ 마지막 한 줄 팩트폭격</div>
+        <p class="roast-box-text">"당신의 가장 비싼 낭비는 아이디어가 아니다. 고치면 끝날 일을, 내가 왜 안 고쳐도 되는지 설명하는 데 쓰는 능력이다."</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. 더 알고 싶은 분들을 위한 검증·학설·출처 (#deepdive)
+    ========================================================= -->
+    <section class="card" id="deepdive" aria-labelledby="deepdive-title">
+      <p class="kicker">08 · 검증·출처</p>
+      <h2 id="deepdive-title" class="section-title">계산 근거와 출처를
+투명하게 공개해요</h2>
+      <p class="section-sub">비전공자분들은 여기까지 읽으셔도 충분해요! 달력 계산과 고전 근거가 궁금한 분들만 펼쳐보세요.</p>
+
+      <div class="accordion-list" id="accordion-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-brand">이철민 님의 쉬운 사주 리포트</p>
+    <p>계산은 엄격하게 확인하고, 해석은 현실에서 검증하세요.<br>전통 명리학의 해석을 비전공자도 읽기 쉽게 풀어낸 리포트입니다. 과학적으로 검증된 성격 진단이나 미래 예측이 아닙니다.</p>
+  </footer>
+
+  <!-- Bottom Sheet Glossary Modal -->
+  <div class="modal-backdrop" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <p class="modal-kicker">📖 10초 사주 용어 사전</p>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-analogy" id="modal-analogy"></div>
+      <div class="modal-chips" id="modal-chips"></div>
+      <button type="button" class="modal-close" id="modal-close">이해했어요</button>
+    </div>
+  </div>
+
+  <button type="button" class="back-top" id="back-top" aria-label="맨 위로 이동">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+         1. Data Definitions
+      ========================================================= */
+      const GLOSSARY = [
+        { term: '을목', desc: '부드럽게 뻗어나가는 봄나무나 덩굴에 비유하는 에너지예요. 겉으로 유연해 보이지만 환경에 맞춰 끈질기게 살아남는 힘이 있어요.', analogy: '이철민 님은 봄날 한가운데(묘월)에 뿌리를 깊게 내려서, 연약한 풀이 아니라 주관과 버티는 힘이 아주 단단한 나무예요.' },
+        { term: '건록·신강', desc: '태어난 계절이 나를 강하게 밀어줘서 자기 중심과 에너지가 충분한 상태를 말해요.', analogy: '체력이 좋다거나 멘탈이 강철이라는 뜻이 아니라, 남 눈치보다 내 기준대로 밀어붙이는 힘이 강하다는 뜻이에요.' },
+        { term: '상관', desc: '머릿속의 생각과 아이디어를 말·글·기획·개선안으로 밖으로 표현하고 기존 틀을 깨는 힘이에요.', analogy: '이철민 님은 스피커(병화 상관)가 두 개나 있어서 설명력과 제안력이 아주 돋보이는 구조예요.' },
+        { term: '편관(칠살)', desc: '외부에서 나를 압박하는 까다로운 기준, 평가, 책임, 또는 해결해야 할 어려운 과제를 뜻해요.', analogy: '내 옆에 깐깐한 심사위원이 한 명 앉아 있는 것과 같아요. 잘 쓰면 최고의 품질 관리자가 돼요.' },
+        { term: '편재(재성)', desc: '현실적인 결과물, 돈, 거래 조건, 납품, 그리고 내가 만든 것에 대한 대가를 뜻해요.', analogy: '안쪽(지장간)에 숨어 있어서, 기획만 잘하고 끝내지 말고 가격표와 마감일을 일부러 붙여야 수익으로 남아요.' },
+        { term: '편인(인성)', desc: '자료를 모으고 깊게 해석하고 나만의 방식으로 공부하는 힘이에요.', analogy: '훌륭한 무기지만, 결과물을 보여주기 직전에 "조금만 더 알아보고"라며 실행을 미루는 피난처가 되지 않게 주의해요.' },
+        { term: '비겁', desc: '나와 같은 에너지를 가진 동료이자 경쟁자를 뜻해요. 독립심, 자존심, 내 몫을 챙기는 감각으로 나타나요.', analogy: '혼자서도 잘 서는 힘이지만, 협업할 때 "내가 다 하는 게 빨라"라며 남의 방식을 통제하지 않게 조심해요.' },
+        { term: '병신합', desc: '년간의 병화(상관)와 월간의 신금(편관)이 나란히 붙어 서로 끌어당기고 견제하는 관계예요.', analogy: '두 글자가 물로 완전히 변해 사라진다는 과장은 빼고, 표현 욕구와 외부 기준이 서로 얽혀 긴장하는 모습으로 봐요.' },
+        { term: '자묘형', desc: '월지(묘)와 시지(자) 사이에 생기는 미묘한 마찰과 예민함을 뜻하는 전통 용어예요.', analogy: '서로 떨어져 있어서 범죄나 인격 결함 같은 과장된 해석은 틀려요. 가끔 말투가 날카로워지는 정도만 점검하면 돼요.' },
+        { term: '자축합', desc: '일지(축)와 시지(자)가 나란히 붙어 서로 결속하고 묶이는 관계예요.', analogy: '관계나 일의 안정성을 유지하려는 힘으로 읽되, 무조건 배우자와 잘 산다거나 물이 사라졌다고 보지는 않아요.' },
+        { term: '진태양시·야자시', desc: '표준시(시계 시간)가 아니라 실제 태양이 머리 위에 떠 있는 시간(진태양시)과, 밤 11시~12시에 날짜를 바꿀지 말지 정하는 규칙(야자시)이에요.', analogy: '수원 자정(00:00)은 태양시로 밤 11시 21분경이라 학파에 따라 일주가 달라질 수 있어요. 이 리포트는 KST 기준(을축일)을 채택했어요.' },
+        { term: '대운·세운', desc: '대운은 10년마다 바뀌는 인생의 큰 계절이고, 세운은 매년 입춘을 기준으로 바뀌는 그해의 날씨예요.', analogy: '길흉 점수를 매기는 예언표가 아니라, 올해 어떤 우산을 챙기고 어떤 실수를 줄이면 좋을지 보는 가이드예요.' }
+      ];
+
+      const PERSONALITY_8 = [
+        { badge: '근거 보통', title: '1. 평가자를 싫어하면서 평가표는 계속 봐요', body: '칭찬보다 수정 지시가 훨씬 오래 머릿속에 남아요. 피드백을 들으면 문제를 고치기 전에 "이 사람 전문성은 있나? 말투가 왜 저래?"부터 따져볼 수 있어요.', basis: '단단한 자기 기준(건록) + 표현력(상관) + 외부 평가(편관)의 동시 배치', roast: '인정은 받고 싶고 심사는 받기 싫다면, 당신은 독립적인 사람이 아니라 심사위원까지 직접 고르고 싶은 참가자다.', falsify: '최근 세 번의 비판에서 변명보다 수정할 점을 먼저 적었다면 패스!' },
+        { badge: '근거 보통', title: '2. 말투는 협의형인데, 최종 결정은 독재형이에요', body: '부드럽게 "어떻게 생각하세요?"라고 물어보지만, 내 생각과 다른 답이 나오면 내 안이 왜 맞는지 더 길게 설명할 수 있어요. 설득을 많이 해서 상대가 조용해지면 "동의했다"고 착각하기 쉬워요.', basis: '부드러운 겉모습(을목) 속에 단단히 자리 잡은 강한 주관(묘·인 뿌리)', roast: '의견을 물어놓고 정답은 이미 정해뒀다면, 회의가 아니라 당신 결론에 박수 칠 사람을 모집한 거다.', falsify: '최근 공동 결정에서 상대 의견 때문에 내 최초안을 실제로 여러 번 바꿨다면 패스!' },
+        { badge: '근거 보통', title: '3. 설명의 완성도를 결과의 완성도로 착각해요', body: '기획하고 방향을 멋지게 설명할 때는 에너지가 폭발하는데, 막상 사람들이 바로 쓸 수 있는 최종 결과물을 마감 안에 넘기고 정산하는 단계에서는 힘이 빠질 수 있어요.', basis: '겉으로 드러난 표현력(병화 2개) vs 안쪽에 숨은 결과·수익(재성)', roast: '설명은 이미 시리즈 완결인데 결과물은 아직 예고편이면, 당신의 가장 안정적인 산출물은 당신 얘기다.', falsify: '설명 양과 상관없이 최근 프로젝트들을 기한 내에 잘 마무리·인수했다면 패스!' },
+        { badge: '근거 보통', title: '4. 기준이 높다면서 기준이 자꾸 바뀌어요', body: '처음에 약속한 목표보다 일하다가 새로 떠오른 더 멋진 아이디어가 중요해질 수 있어요. 본인은 "퀄리티를 높이는 중"이라 생각하지만, 동료는 "대체 언제 끝나는 거야?"라고 답답해해요.', basis: '까다로운 선별(편관) + 계속 개선하려는 충동(상관)', roast: '완성도를 높인다고 매번 결승선을 옮기면, 그건 기준이 높은 게 아니라 끝낼 책임을 피하는 데 기준을 쓰는 거다.', falsify: '시작 전에 적은 완료 조건을 새 아이디어가 나와도 그대로 지킨다면 패스!' },
+        { badge: '근거 낮음', title: '5. 감정을 논리로 포장하다가 사람을 다치게 해요', body: '억울하거나 무시당했다고 느낄 때 "난 팩트만 말하는 거야"라며 상대의 허점을 콕콕 찌를 수 있어요. 말이 맞는 것과 상대의 기분을 다치지 않게 전달하는 건 완전히 다른 문제예요.', basis: '표현과 기준의 긴장 + 보조적인 예민함(자묘형 상징)', roast: '맞는 말을 했다는 영수증으로 상처 준 값을 환불받을 수는 없다. 정확성이 예의의 면허증인 줄 알면 주변이 먼저 조용해진다.', falsify: '불편한 대화에서 사실·감정·요청을 나누고 상대 마음부터 살핀다면 패스!' },
+        { badge: '근거 낮음', title: '6. 공부가 도구가 아니라 피난처가 될 수 있어요', body: '결과물을 세상에 보여주고 평가받기 직전에 "자료가 좀 더 필요해", "이 방법론만 더 공부하고"라며 실행을 미룰 수 있어요. 진짜 품질 문제인지, 평가가 불편해서인지 구분해야 해요.', basis: '자료 해석·학습(편인)과 표현(상관)의 결합', roast: '준비가 늘수록 실행이 늦어진다면, 당신은 지식을 쌓는 게 아니라 미루는 이유에 고급 어휘를 붙이고 있다.', falsify: '공부 시간보다 공부 후 실제로 공개·납품한 결과를 꾸준히 남긴다면 패스!' },
+        { badge: '근거 낮음', title: '7. 경쟁을 싫어하는 척하면서 비교의 주도권을 원해요', body: '남이 잘되면 내 기준으로 평가절하하거나, 내가 불리한 지표는 "그건 중요하지 않아"라고 넘길 수 있어요. 반대로 남의 장점을 쿨하게 인정하고 협업하면 엄청난 시너지가 나요.', basis: '동료·동급자와의 자리 의식(비견·겁재)', roast: '남이 잘하면 시장이 이상하고 내가 잘하면 실력이라면, 당신의 분석에서 가장 먼저 제거할 편향은 당신 자신이다.', falsify: '경쟁자의 성과를 같은 잣대로 인정하고 내 전략을 유연하게 바꾼다면 패스!' },
+        { badge: '근거 낮음', title: '8. 호의를 베풀고 나중에 마음속 청구서를 보내요', body: '먼저 시간과 정성을 듬뿍 쏟았는데 상대가 비슷하게 돌려주지 않으면, 말은 안 하고 마음속에서 점수를 깎을 수 있어요. 처음부터 기대를 말하지 않았다면 상대는 그 규칙을 아예 몰랐을 거예요.', basis: '내 몫 의식(비겁) + 실용적 교환 감각(편재)', roast: '공짜라고 건네고 마음속에서 이자를 붙이지 마라. 상대는 당신이 혼자 작성한 계약서에 서명한 적이 없다.', falsify: '도울 때 선을 미리 정하고, 선물은 진짜 조건 없는 선물로 끝낸다면 패스!' }
+      ];
+
+      const REL_4 = [
+        { title: '1. 공감보다 해결책부터 꺼내요', body: '상대가 힘들다고 하면 마음부터 안아주기보다 원인 분석과 개선안을 정리해요. 상대는 위로를 못 받아서보다 자기 경험이 수정 대상으로 취급되어 지칠 수 있어요.', roast: '연애를 컨설팅으로 운영하면 상대는 사랑받는 사람이 아니라 계속 개선해야 하는 프로젝트가 된다.' },
+        { title: '2. 내 자유는 소중하고, 상대 선택은 심사해요', body: '내 일정과 취향은 존중받고 싶지만 상대 결정은 효율과 논리로 따져 물어요. "널 위해서"라는 말이 상대의 선택권을 가져가는 명분이 되지 않게 주의해요.', roast: '자유를 원한다면서 상대에게는 승인 절차를 요구한다면, 당신이 사랑하는 건 자유가 아니라 최종 결재권이다.' },
+        { title: '3. 싸우기 싫어서 미루다 한꺼번에 터져요', body: '관계를 지키고 싶어 불편한 말을 삼키다가 나중에 불만 목록을 한 번에 꺼낼 수 있어요. 작을 때 요청을 꺼내고 다시 대화하는 연습이 중요해요.', roast: '관계를 지키겠다며 필요한 말을 미루다가 불만 목록을 한꺼번에 제출하면, 상대는 연애하다가 갑자기 감사받는 기분이다.' },
+        { title: '4. 많이 해준 만큼 결정권을 가지려 해요', body: '돈·집안일·계획 중 내가 더 많이 맡았다는 이유로 다른 영역까지 주도하려 할 수 있어요. 기여의 불균형은 협상할 문제이지 전권을 얻는 근거가 아니에요.', roast: '많이 해줬다는 이유로 더 많이 통제하면, 당신의 친절은 선물이 아니라 지분 투자다.' }
+      ];
+
+      const CAREER_4 = [
+        { title: '💰 돈 · 칭찬과 문의를 수익으로 착각하지 마세요', body: '반응이 좋은 것과 통장에 남는 돈은 달라요. 입금·원가·투입시간·재구매를 따로 기록해서 봐야 진짜 수익성이 보여요.', roast: '칭찬이 매출이고 바쁨이 이익인 줄 알면, 장부만 당신의 세계관에 끝까지 동의하지 않을 거다.' },
+        { title: '🏢 조직 · 상사의 허점 지적과 내 납품은 별개예요', body: '틀린 지시를 찾아내는 눈이 좋다면 대안과 마감 책임까지 세트로 내놓으세요. 문제 지적만 반복하면 조직은 실력보다 협업 비용을 기억해요.', roast: '상사가 틀린 걸 증명했다고 당신 일이 자동으로 끝나는 건 아니다. 반박은 납품물이 아니다.' },
+        { title: '🚀 독립 · 회사를 나가도 "고객"이라는 상사는 남아요', body: '자유롭게 일하는 건 좋지만, 평가가 싫어서 독립하면 더 많은 고객의 평가 앞에 서게 돼요. 가격·영업·반복 운영까지 직접 챙겨야 해요.', roast: '회사에서 평가받기 싫어서 나왔는데 고객 요구도 싫다면, 독립한 게 아니라 현실과의 접점을 줄인 거다.' },
+        { title: '🧩 습관 · 새 아이디어로 미완료 일을 덮지 마세요', body: '성과가 더딜 때 기존 방식을 고치기보다 새 판을 벌이면 "끝낸 일"이 안 쌓여요. 재능은 프로젝트 수가 아니라 종료된 문제의 수로 증명돼요.', roast: '가능성이 많다는 말을 오래 붙잡으면, 아무것도 끝내지 않은 상태도 잠재력이라는 이름으로 보관할 수 있다.' }
+      ];
+
+      const YEARS_10 = [
+        { year: 2026, ganji: '병오 丙午', tag: '현재 해', title: '크게 말하기 전에, 약속의 총량을 보라.', what: '표현과 발표 에너지가 강하게 들어오는 해예요. 이미 시작한 일을 남들이 실제로 쓸 수 있는 결과물로 마무리할 때 가장 빛나요.', trap: '흥미로운 제안을 너무 많이 수락하거나, 반응이 좋다는 이유로 감당할 여력을 넘겨버리는 실수를 조심하세요.', action: '남은 약속을 전부 적고 날짜·담당·필요 시간을 붙여보세요. 안 맞는 해석은 과감히 버리세요.' },
+        { year: 2027, ganji: '정미 丁未', tag: '제작과 반복', title: '새 시작보다, 하나를 반복 가능한 형태로.', what: '결과물을 만들어 수익으로 잇는 흐름이 좋아요. 거창한 새 프로젝트보다 검증된 일 하나를 반복 가능한 형태로 다듬기 좋은 해예요.', trap: '만드는 양만 늘리면서 일과 생활의 고정 부담까지 동시에 키우는 실수를 주의하세요.', action: '검증한 결과물 하나의 제공 방식·주기·완료 기준을 고정하고 실제 드는 시간을 기록하세요.' },
+        { year: 2028, ganji: '무신 戊申', tag: '대가의 검증', title: '좋은 기회인지, 비싼 산만함인지 구분하라.', what: '가격·납품·거래의 기운이 겉으로 드러나요. 내 표현력을 실제 대가와 연결하고 새로운 변화를 검토해 볼 수 있는 시기예요.', trap: '새로운 고객이나 분야라는 이유로 잘 돌아가던 기존 일을 검증 없이 버리거나, 외형만 보고 이익이라 착각하는 걸 조심하세요.', action: '새 기회를 기존 방식과 같은 기준으로 비교하고, 실제 입금과 투입 시간을 확인한 뒤 확장하세요.' },
+        { year: 2029, ganji: '기유 己酉', tag: '평가와 경계', title: '맞는 말을 듣기 싫을 때가 실력의 시험이다.', what: '수익(재성)과 품질 기준이 함께 강해져요. 상업적 조건을 명확히 하고 내 결과물의 품질을 객관적으로 측정할 좋은 기회예요.', trap: '익숙한 기준이 흔들린다는 이유로 평가자나 고객을 공격하거나, 경쟁에 휩쓸려 무리한 약속을 하지 마세요.', action: '내 취향과 합의한 검수 조건을 분리하고, 불만이 생기면 요구 변경분을 문서로 확인하세요.' },
+        { year: 2030, ganji: '경술 庚戌', tag: '권한과 책임', title: '책임 없는 자율성은 이제 통하기 어렵다는 가설.', what: '권한·역할·계약을 구체화하는 해예요. 말로만 합의하지 않고 책임의 범위를 분명히 세울수록 유리해요.', trap: '원칙이 마음에 안 든다고 합의된 책임을 무시하거나, 권한은 없고 책임만 큰 역할을 서둘러 맡지 마세요.', action: '큰 약속 전에는 내가 결정할 범위, 책임질 결과, 중단 절차를 미리 적어두세요.' },
+        { year: 2031, ganji: '신해 辛亥', tag: '대운 전환', title: '새 판에서도 오래된 고집은 자동으로 사라지지 않는다.', what: '1월 전후로 병신 대운이 시작되는 큰 전환점이에요. 표현의 확대와 함께 전문성·책임의 무게가 새로 들어와요.', trap: '운이 바뀌니 환경이 나를 알아봐 줄 거라 기대하면서, 오래된 피드백·납기·협업 습관을 그대로 가져가는 걸 조심하세요.', action: '새 일을 열기 전에 지난 3년의 완료·중단·갈등 기록을 먼저 정리해 보세요.' },
+        { year: 2032, ganji: '임자 壬子', tag: '학습과 산출', title: '설명이 길어질수록, 보여줄 결과는 짧고 분명하게.', what: '공부하고 체계화하는 힘이 강해져요. 그동안 쌓은 작업을 매뉴얼이나 재사용 가능한 자산으로 묶기 좋은 해예요.', trap: '기존 기준을 더 정교하게 설명하는 데 시간을 쓰느라 실제 사용자의 반응을 늦게 받는 실수를 피하세요.', action: '배우는 주마다 외부에 보여줄 산출물 하나를 지정하고, 공부가 바꾼 실제 작업을 기록하세요.' },
+        { year: 2033, ganji: '계축 癸丑', tag: '정리와 축적', title: '꼼꼼함을 보관함이 아니라 완성품에 써라.', what: '이미 만들어 둔 것을 정리하고 유지·재사용하는 데 초점이 맞춰져요.', trap: '정리할 체계를 또 만들고 기존 작업을 다시 분류하느라 정작 최종 인수를 늦추는 함정을 조심하세요.', action: '새 도구를 추가하기 전에 기존 결과물 하나를 완료·인계·재사용시키세요.' },
+        { year: 2034, ganji: '갑인 甲寅', tag: '경쟁과 분배', title: '혼자 다 하려는 확장은 확장이 아니라 과부하다.', what: '경쟁과 변화, 기존 기반이 함께 강조돼요. 협력자의 능력을 실제로 쓸 수 있게 역할을 나누고 자원을 검증할 때예요.', trap: '같이 시작한 일에서 권한은 나누지 않고 성과만 더 요구하거나, 경쟁자를 의식해 감당 못 할 만큼 벌이지 마세요.', action: '역할별 결정권·투입·성과 귀속·중단 기준을 명확히 합의하세요.' },
+        { year: 2035, ganji: '을묘 乙卯', tag: '자기 기준 점검', title: '자기다움과 고집의 경계는 수정 가능성이다.', what: '내 고유한 기준과 방식을 정리해 지속 가능한 품질 기준으로 만들기 좋은 해예요.', trap: '내 정체성과 특정 방식을 하나로 묶어서, 작동하지 않는 증거가 나와도 고치지 않는 경직을 경계하세요.', action: '다른 사람이 내 기준을 이해하고 재현할 수 있는지 확인하고, 반례가 나오면 기준을 수정하세요.' }
+      ];
+
+      const DARK_ROAST_5 = [
+        { num: 'TOP 01', title: '강한 주관 + 뛰어난 설명력', quote: '당신이 틀렸을 때 제일 위험한 건 고집 자체가 아니다. 그 고집을 꽤 그럴듯하게 설명할 수 있다는 점이다. 남을 설득하기 전에 자기 자신부터 속이기 쉽다.' },
+        { num: 'TOP 02', title: '표현 욕구 vs 외부 기준의 충돌', quote: '남한테 인정받고 싶다면 남이 알아볼 수 있는 기준도 받아들여라. 기준은 시시하다면서 인정만 내놓으라는 건, 경기 규칙은 거부하고 메달만 달라는 얘기다.' },
+        { num: 'TOP 03', title: '화려한 기획 vs 숨은 수익 연결', quote: '할 수 있는 일을 열 개 말하는 동안 하나도 인수받지 못했다면, 당신은 다재다능한 게 아니라 미완료의 카탈로그가 화려한 거다.' },
+        { num: 'TOP 04', title: '혼자 설 힘 vs 협업의 통제 욕구', quote: '도와달라고 불러놓고 방법까지 전부 통제한다면, 당신은 팀을 만든 게 아니다. 손발만 여럿 빌려서 혼자 일하고 있는 거다.' },
+        { num: 'TOP 05', title: '자료 조사로 실행 미루기', quote: '자료는 충분한데 "조금만 더 알아보고"를 반복한다면, 당신이 모르는 건 방법이 아니라 언제 변명을 끝낼지다.' }
+      ];
+
+      const ACTIONS_5 = [
+        { id: 'finish-one', title: '1. 4주 안에 끝낼 결과물 하나만 정하기', desc: '사용자·마감·완료 기준을 한 문장으로 적어두기.' },
+        { id: 'feedback', title: '2. 비판을 들으면 수정할 한 가지부터 적기', desc: '상대 말투나 자격을 따지기 전에 요구한 결과 먼저 요약하기.' },
+        { id: 'scope', title: '3. 새 아이디어는 현재 일 밖의 메모장에 보관하기', desc: '진행 중인 일의 결승선을 중간에 옮기지 않기.' },
+        { id: 'listen', title: '4. 조언 전에 원하는 대화 방식 물어보기', desc: '"들어주길 원해, 같이 해결하길 원해?" 먼저 확인하기.' },
+        { id: 'measure', title: '5. 설명한 양 대신 완료·사용·대가 기록하기', desc: '매주 끝낸 일, 실제 사용자, 입금 결과를 숫자로 남기기.' }
+      ];
+
+      const SOURCES_26 = [
+        { id: 'S01', title: '한국천문연구원 · 2016 역서 부록 음양력 환산표', url: 'https://astro.kasi.re.kr/resources/file/compressed.tracemonkey-pldi-09.pdf#page=238', type: '공식 역법 자료', note: '인쇄면 238쪽 1986년 표. 음력 2월 1일=양력 3월 10일 癸丑을 확인하고 12일을 더해 출생일을 검산.' },
+        { id: 'S02', title: '홍콩천문대 · Gregorian-Lunar Calendar Conversion Table of 1986', url: 'https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/1986e.pdf', type: '공식 천문 달력', note: '3월 22일=음력 2월 13일, 윤달 없음, 경칩·청명 날짜 대조.' },
+        { id: 'S03', title: 'IANA Time Zone Database · Asia/Seoul 및 ROK 규칙', url: 'https://data.iana.org/time-zones/tzdb/asia', type: '시간대 원자료', note: '1961년 이후 기본 UTC+9, 1986년 서머타임 미시행 확인.' },
+        { id: 'S04', title: '수원시 인터넷신문 · 수원시청 통합기준점 좌표', url: 'https://news.suwon.go.kr/?mode=blog&p=13&page=4052&reqIdx=121747947752093843&viewMode=view', type: '지자체 공식 자료', note: '경도 127°01′42.4675″를 약 127°02′E 대표값으로 사용.' },
+        { id: 'S05', title: 'NOAA · General Solar Position Calculations', url: 'https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF', type: '공식 계산식', note: '경도·시간대 보정과 균시차를 더하는 진태양시 근사식 (약 23:21 계산).' },
+        { id: 'S06', title: '홍콩천문대 · Heavenly Stems and Earthly Branches', url: 'https://www.weather.gov.hk/en/gts/time/stemsandbranches.htm', type: '공식 역법 설명', note: '간지 대응과 12시진 시간 구간 확인.' },
+        { id: 'S07', title: '6tail lunar · 八字 계산 정책', url: 'https://6tail.cn/calendar/lunar.bazi.html', type: '공개 구현 문서', note: '절입 연월, 23시·24시 교체법과 야자시 시간 천간 처리 차이 확인.' },
+        { id: 'S08', title: '6tail lunar-python · Yun.py', url: 'https://github.com/6tail/lunar-python/blob/master/lunar_python/eightchar/Yun.py', type: '공개 계산 구현', note: '순역과 대운 기산 환산의 두 구현 비교.' },
+        { id: 'S09', title: '팔자직설 · 1986년 만세력·절입표', url: 'https://saju.taif.kr/saju/manseryeok/1986', type: '민간 달력 교차자료', note: '청명 4월 5일 약 11:06 KST 공개 절입표 대조.' },
+        { id: 'S10', title: '《子平真詮》 공개 영인본', url: 'https://upload.wikimedia.org/wikipedia/commons/f/fe/NLC416-11jh010455-35296_子平真詮.pdf', type: '원전 영인', note: 'PDF 20~21쪽 합·격리·쟁합, 49쪽 신살과 격국 논의 확인.' },
+        { id: 'S11', title: '《자평진전》 45 · 논건록월겁 원문·번역', url: 'https://www.dk-saju.com/classics/자평진전/자평진전-45-논건록월겁', type: '원문 전사·현대 번역', note: '건록·월겁에서 재관살식 배치 및 식상을 통한 재성 활용 규칙.' },
+        { id: 'S12', title: '《자평진전》 08 · 논용신 원문·번역', url: 'https://www.dk-saju.com/classics/자평진전/자평진전-08-논용신', type: '원문 전사·현대 번역', note: '월령 중심 격국용신과 순·역용 개념.' },
+        { id: 'S13', title: '《窮通寶鑑》 · 三春乙木 / 二月乙木', url: 'https://zh.wikisource.org/zh-hant/穷通宝鉴', type: '공개 원전 전사', note: '卯월 乙의 丙·癸 배합과 투출 조건 확인.' },
+        { id: 'S14', title: '《滴天髓》 · 乙木 대목', url: 'https://zh.wikisource.org/zh-hant/滴天髓', type: '공개 원전 전사', note: '을목 물상을 계절·화·수·갑인 배합으로 읽는 사례.' },
+        { id: 'S15', title: '《淵海子平》 · 십성·지장간 공개 전사', url: 'https://zh.wikisource.org/wiki/淵海子平', type: '전사본 · 출전 주의', note: '乙 기준 십성 대응 및 지지장간 확인.' },
+        { id: 'S16', title: '《三命通會》 卷二', url: 'https://zh.wikisource.org/wiki/三命通會/卷二', type: '공개 원전 전사', note: '대운·합·삼합·화개·도화·육해·삼형 규칙 및 형을 곧 흉으로 보지 않는 유보 확인.' },
+        { id: 'S17', title: '《三命通會》 卷三', url: 'https://zh.wikisource.org/wiki/三命通會/卷三', type: '공개 원전 전사', note: '乙祿卯, 역마, 천을귀인, 甲子旬 공망 확인.' },
+        { id: 'S18', title: '《三命通會》 四庫全書本 卷06 · 六乙鼠貴', url: 'https://zh.wikisource.org/zh-hans/三命通會_(四庫全書本)/卷06', type: '공개 원전 전사', note: '육을서귀의 제한과 예외 대조 (卯·丑·辛 존재로 대귀격 확정 배제).' },
+        { id: 'S19', title: '지축 · 건록격', url: 'https://www.jichuk.kr/saju/guide/건록격', type: '현대 온라인 해석 사례', note: '건록을 자립·자기 기준·독립 업무와 연결하는 적용례.' },
+        { id: 'S20', title: '겹 GYEOP · 을축일주', url: 'https://gyeop.kr/ilju/eulchuk', type: '온라인 조견·일주 풀이', note: '지장간·공망 보조 대조 및 일주 배우자상 확장 해석 비교.' },
+        { id: 'S21', title: '사주커플 · 홍염살 조견법', url: 'https://sajucouple.com/sinsal/hongyeom', type: '온라인 표 비교', note: '乙의 홍염을 午 또는 申으로 다르게 쓰는 표 확인.' },
+        { id: 'S22', title: '플러스만세력 · 귀문관살 조견표', url: 'https://rtv.sajuplus.net/?cstyle=D&curjong=manse003006&drlink=habchsch2&etcval=guimun1&idcnt=2&mnuid=2', type: '현대 조견표', note: '子酉·丑午·寅未·卯申·辰亥·巳戌 6쌍 조견표.' },
+        { id: 'S23', title: 'Y. T. Liu · Sexagenary Cycle', url: 'https://ytliu0.github.io/ChineseCalendar/sexagenary', type: '역법 계산 설명', note: '정오 율리우스일(JDN 2446512) 산술 교차검증.' },
+        { id: 'S24', title: '《자평진전》 05 · 논십간합이불합 원문·번역', url: 'https://www.dk-saju.com/classics/자평진전/자평진전-05-논십간합이불합', type: '원문 전사·현대 번역', note: '합의 인접성·격리·쟁합 구분 확인.' },
+        { id: 'S25', title: 'KOCW · 홍재관 선천적성상담 연구 강의자료', url: 'https://contents.kocw.or.kr/contents4/document/lec/2012/Kookjemunhwa/Hongjaekwan/12.pdf', type: '현대 명리 교육 사례', note: '십성→표현·주체성·현실 결과 번역 사례.' },
+        { id: 'S26', title: '올데이 사주 · 홍염살 뜻과 조견표', url: 'https://allsaju.com/blog/hongyeomsal-meaning-dohwasal-difference', type: '온라인 표 비교', note: '乙→申 / 午 유파 차이 설명 확인.' }
+      ];
+
+      /* =========================================================
+         2. Toast Helper
+      ========================================================= */
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2500);
+      }
+
+      /* =========================================================
+         3. Glossary Bottom Sheet
+      ========================================================= */
+      const modal = document.getElementById('glossary-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalAnalogy = document.getElementById('modal-analogy');
+      const modalChips = document.getElementById('modal-chips');
+      const modalClose = document.getElementById('modal-close');
+
+      function showGlossaryTerm(termName) {
+        const item = GLOSSARY.find(g => g.term === termName) || GLOSSARY[0];
+        modalTitle.textContent = item.term;
+        modalDesc.textContent = item.desc;
+        modalAnalogy.innerHTML = `<strong>이철민 님 사주에서는요:</strong><br>${item.analogy}`;
+        modalChips.querySelectorAll('.modal-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.term === item.term);
+        });
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      function closeGlossary() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      GLOSSARY.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'modal-chip';
+        btn.dataset.term = item.term;
+        btn.textContent = item.term;
+        btn.addEventListener('click', () => showGlossaryTerm(item.term));
+        modalChips.appendChild(btn);
+      });
+
+      document.getElementById('glossary-open-btn').addEventListener('click', () => showGlossaryTerm(GLOSSARY[0].term));
+      modalClose.addEventListener('click', closeGlossary);
+      modal.addEventListener('click', e => { if (e.target === modal) closeGlossary(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeGlossary(); });
+      document.addEventListener('click', e => {
+        const chip = e.target.closest('.term-chip');
+        if (chip) showGlossaryTerm(chip.dataset.term);
+      });
+
+      /* =========================================================
+         4. Personality 8 Cards + Self-Check Counter
+      ========================================================= */
+      const PERS_STORAGE = 'lee-cheolmin-toss-pers-v1';
+      let checkedPers = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(PERS_STORAGE) || '[]');
+        if (Array.isArray(saved)) checkedPers = saved;
+      } catch {}
+
+      const persList = document.getElementById('personality-list');
+      const selfCountEl = document.getElementById('self-check-count');
+      const selfMsgEl = document.getElementById('self-check-msg');
+
+      function updateSelfCheck() {
+        const n = checkedPers.length;
+        selfCountEl.textContent = `8개 중 ${n}개 공감했어요`;
+        if (n === 0) selfMsgEl.textContent = '오, 의외로 사주 가설과 다른 편이시네요! 안 맞는 건 과감히 패스하세요.';
+        else if (n <= 3) selfMsgEl.textContent = '딱 필요한 포인트만 골라 참고하시면 돼요.';
+        else if (n <= 6) selfMsgEl.textContent = '꽤 찔리는 구석이 많으시죠? 아래 실천 5가지를 꼭 보세요!';
+        else selfMsgEl.textContent = '소름... 오늘 리포트 저장해 두시고 매달 한 번씩 보셔야겠어요!';
+      }
+
+      PERSONALITY_8.forEach((item, idx) => {
+        const isChecked = checkedPers.includes(idx);
+        const card = document.createElement('article');
+        card.className = `insight-card${isChecked ? ' is-checked' : ''}`;
+        card.innerHTML = `
+          <div class="insight-head">
+            <h3>${item.title}</h3>
+            <span class="badge ${item.badge.includes('보통') ? 'badge-blue' : 'badge-gray'}">${item.badge}</span>
+          </div>
+          <p class="insight-body">${item.body}</p>
+          <div class="insight-basis"><strong>사주 근거:</strong> ${item.basis}</div>
+          <div class="roast-box orange">
+            <div class="roast-box-label">🌶️ 팩트폭격</div>
+            <p class="roast-box-text">"${item.roast}"</p>
+          </div>
+          <p class="falsify-note">💡 아니라면 패스: ${item.falsify}</p>
+          <button type="button" class="me-btn" aria-pressed="${isChecked}">${isChecked ? '✅ 나 이거 해당돼요' : '🙋‍♂️ 어, 나 좀 이래요'}</button>
+        `;
+        const btn = card.querySelector('.me-btn');
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          btn.textContent = next ? '✅ 나 이거 해당돼요' : '🙋‍♂️ 어, 나 좀 이래요';
+          card.classList.toggle('is-checked', next);
+          if (next) { if (!checkedPers.includes(idx)) checkedPers.push(idx); }
+          else checkedPers = checkedPers.filter(v => v !== idx);
+          try { localStorage.setItem(PERS_STORAGE, JSON.stringify(checkedPers)); } catch {}
+          updateSelfCheck();
+        });
+        persList.appendChild(card);
+      });
+      updateSelfCheck();
+
+      /* =========================================================
+         5. Relationships, Career, Dark Roast TOP 5
+      ========================================================= */
+      const relList = document.getElementById('rel-list');
+      REL_4.forEach(item => {
+        const el = document.createElement('article');
+        el.className = 'insight-card';
+        el.innerHTML = `
+          <div class="insight-head"><h3>${item.title}</h3></div>
+          <p class="insight-body">${item.body}</p>
+          <div class="roast-box orange"><div class="roast-box-label">🌶️ 팩트폭격</div><p class="roast-box-text">"${item.roast}"</p></div>
+        `;
+        relList.appendChild(el);
+      });
+
+      const careerList = document.getElementById('career-list');
+      CAREER_4.forEach(item => {
+        const el = document.createElement('article');
+        el.className = 'insight-card';
+        el.innerHTML = `
+          <div class="insight-head"><h3>${item.title}</h3></div>
+          <p class="insight-body">${item.body}</p>
+          <div class="roast-box orange"><div class="roast-box-label">🌶️ 팩트폭격</div><p class="roast-box-text">"${item.roast}"</p></div>
+        `;
+        careerList.appendChild(el);
+      });
+
+      const darkRoastList = document.getElementById('dark-roast-list');
+      DARK_ROAST_5.forEach(item => {
+        const el = document.createElement('article');
+        el.className = 'dark-roast-item';
+        el.innerHTML = `
+          <div class="dark-roast-top">
+            <span class="badge badge-dark-red">${item.num}</span>
+            <h3>${item.title}</h3>
+          </div>
+          <div class="dark-roast-quote roast-box">"${item.quote}"</div>
+        `;
+        darkRoastList.appendChild(el);
+      });
+
+      /* =========================================================
+         6. 2026~2035 Interactive Year Explorer
+      ========================================================= */
+      const yearStrip = document.getElementById('year-strip');
+      const yearPanel = document.getElementById('year-panel');
+      const yearBtns = [];
+      let currentYearIdx = 0;
+
+      function renderYear(idx) {
+        currentYearIdx = Math.max(0, Math.min(YEARS_10.length - 1, idx));
+        yearBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === currentYearIdx)));
+        const y = YEARS_10[currentYearIdx];
+        yearPanel.innerHTML = `
+          <div class="year-panel-top">
+            <span class="year-panel-date">${y.year}년 · ${y.ganji}</span>
+            <span class="badge badge-blue">${y.tag}</span>
+          </div>
+          <h3>${y.title}</h3>
+          <p class="year-row"><strong>📌 어떤 해인가요?</strong> ${y.what}</p>
+          <p class="year-row"><strong>⚠️ 조심할 함정:</strong> ${y.trap}</p>
+          <div class="year-action"><strong>✅ 올해 꼭 챙길 행동 1가지</strong><br>${y.action}</div>
+          <div class="year-nav">
+            <button type="button" id="yr-prev" ${currentYearIdx === 0 ? 'disabled' : ''}>← 이전 해</button>
+            <span>${currentYearIdx + 1} / ${YEARS_10.length}</span>
+            <button type="button" id="yr-next" ${currentYearIdx === YEARS_10.length - 1 ? 'disabled' : ''}>다음 해 →</button>
+          </div>
+        `;
+        yearPanel.querySelector('#yr-prev').addEventListener('click', () => renderYear(currentYearIdx - 1));
+        yearPanel.querySelector('#yr-next').addEventListener('click', () => renderYear(currentYearIdx + 1));
+      }
+
+      YEARS_10.forEach((y, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'year-chip';
+        btn.innerHTML = `<strong>${y.year}</strong><span>${y.ganji.split(' ')[0]}</span>`;
+        btn.addEventListener('click', () => renderYear(idx));
+        btn.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') { renderYear(idx + 1); yearBtns[Math.min(YEARS_10.length - 1, idx + 1)].focus(); }
+          if (e.key === 'ArrowLeft') { renderYear(idx - 1); yearBtns[Math.max(0, idx - 1)].focus(); }
+        });
+        yearBtns.push(btn);
+        yearStrip.appendChild(btn);
+      });
+      renderYear(0);
+
+      /* =========================================================
+         7. Action 5 Checklist (localStorage)
+      ========================================================= */
+      const ACTION_KEY = 'lee-cheolmin-toss-actions-v1';
+      let doneActions = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(ACTION_KEY) || '[]');
+        if (Array.isArray(saved)) doneActions = saved;
+      } catch {}
+
+      const actionListEl = document.getElementById('action-list');
+      const actionDoneEl = document.getElementById('action-done');
+      const actionBarEl = document.getElementById('action-bar');
+
+      function refreshActionsUI() {
+        actionDoneEl.textContent = doneActions.length;
+        actionBarEl.style.width = `${(doneActions.length / ACTIONS_5.length) * 100}%`;
+      }
+
+      ACTIONS_5.forEach(item => {
+        const isDone = doneActions.includes(item.id);
+        const label = document.createElement('label');
+        label.className = `check-item${isDone ? ' is-done' : ''}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isDone ? 'checked' : ''}>
+          <div><h4>${item.title}</h4><p>${item.desc}</p></div>
+        `;
+        const input = label.querySelector('input');
+        input.addEventListener('change', () => {
+          if (input.checked) { if (!doneActions.includes(item.id)) doneActions.push(item.id); }
+          else doneActions = doneActions.filter(v => v !== item.id);
+          label.classList.toggle('is-done', input.checked);
+          try { localStorage.setItem(ACTION_KEY, JSON.stringify(doneActions)); } catch {}
+          refreshActionsUI();
+        });
+        actionListEl.appendChild(label);
+      });
+      refreshActionsUI();
+
+      document.getElementById('reset-actions').addEventListener('click', () => {
+        doneActions = [];
+        try { localStorage.setItem(ACTION_KEY, '[]'); } catch {}
+        actionListEl.querySelectorAll('.check-item').forEach(el => {
+          el.classList.remove('is-done');
+          el.querySelector('input').checked = false;
+        });
+        refreshActionsUI();
+        showToast('실천 체크를 초기화했어요.');
+      });
+
+      /* =========================================================
+         8. Deep Dive 5 Accordions
+      ========================================================= */
+      const ACCORDIONS = [
+        {
+          title: '🕒 자정 출생(00:00) & 수원 진태양시(23:21) 검증표',
+          html: `
+            <p style="margin-top:12px;">한국천문연구원 2016 역서, 홍콩천문대 1986 대조표, IANA UTC+9(1986년 서머타임 미시행)를 교차 검증했어요. 수원 대표 경도(127°02′E) 보정(-31분 52초)과 균시차(-7분대)를 더한 진태양시는 전날 <strong>약 23:21</strong>이에요.</p>
+            <div class="table-wrap">
+              <table class="toss-table">
+                <thead><tr><th>시간·날짜 변경 규약</th><th>일주 · 시주</th><th>차이의 핵심</th></tr></thead>
+                <tbody>
+                  <tr><td>KST 그대로 / 23시·24시 새날</td><td><strong>乙丑 · 丙子</strong></td><td>주분석 기준안 (입력 00:00 기준 일치).</td></tr>
+                  <tr><td>평균·진태양시 / 23시 새날</td><td><strong>乙丑 · 丙子</strong></td><td>전날 23시대가 다음 간지일에 포함.</td></tr>
+                  <tr><td>태양시 / 24시 변경 + 연속 시주</td><td><strong>甲子 · 丙子</strong></td><td>6tail 야자시 규약. 일주와 시주 날짜 규칙 분리.</td></tr>
+                  <tr><td>태양시 / 24시 변경 + 시주 재기산</td><td>甲子 · 甲子</td><td>별도 계산 규약의 산술 결과.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          title: '🔍 원국 심화 (지장간 · 합/형/충 · 용신 4가지 관점)',
+          html: `
+            <div class="table-wrap">
+              <table class="toss-table">
+                <thead><tr><th>기둥</th><th>천간</th><th>지장간 전체 (乙 기준)</th></tr></thead>
+                <tbody>
+                  <tr><td>년주 丙寅</td><td>丙 상관</td><td>甲 겁재 · 丙 상관 · 戊 정재</td></tr>
+                  <tr><td>월주 辛卯</td><td>辛 편관</td><td>乙 비견</td></tr>
+                  <tr><td>일주 乙丑</td><td>乙 일간</td><td>己 편재 · 癸 편인 · 辛 편관</td></tr>
+                  <tr><td>시주 丙子</td><td>丙 상관</td><td>癸 편인</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table class="toss-table">
+                <thead><tr><th>관계</th><th>엄격한 해석</th><th>배제할 과장</th></tr></thead>
+                <tbody>
+                  <tr><td>丙辛合</td><td>인접 합반·견제 논의. 卯월이라 합화수 확정 불가.</td><td>화·금이 완전히 사라진다는 과장.</td></tr>
+                  <tr><td>子卯刑</td><td>丑을 사이에 둔 비인접 관계. 약한 긴장 상징.</td><td>인격 결함·범죄·성적 문제 번역.</td></tr>
+                  <tr><td>子丑六合</td><td>인접 결속·묶임. 봄 원국에서 자동 합화토 아님.</td><td>무조건 배우자와 잘 산다는 단정.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:10px;"><strong>용신 4관점:</strong> 격국(건록+식상·살 배합), 억부(화→토 우선, 금 조건부), 조후(궁통보감 卯월 乙은 丙 우선·癸 보조), 통관(목·토 사이 화 연결).</p>
+          `
+        },
+        {
+          title: '📚 학설 비교 · 육을서귀 팩트체크 · 신살 7종 조견표',
+          html: `
+            <p style="margin-top:12px;"><strong>육을서귀(六乙鼠貴) 팩트체크:</strong> 乙일 丙子시만으로 대귀격이라 부르기도 하지만, 《삼명통회》 원문 자체에 卯·丑·辛이 있으면 제한·예외가 있다고 명시되어 있어 본 원국에 무조건 적용하지 않았어요.</p>
+            <div class="table-wrap">
+              <table class="toss-table">
+                <thead><tr><th>신살</th><th>원국 판정</th><th>해석 한계</th></tr></thead>
+                <tbody>
+                  <tr><td>도화</td><td>년지 寅 기준 월지 卯 성립 (일지법 불성립)</td><td>인기·이성관계 예측 근거 낮음.</td></tr>
+                  <tr><td>화개</td><td>일지 丑 기준 성립 (년지법 불성립)</td><td>예술성·고독 확정 불가.</td></tr>
+                  <tr><td>역마</td><td>원국에 없음 (申·亥 부재)</td><td>이동·여행이 없다는 뜻 아님.</td></tr>
+                  <tr><td>천을귀인</td><td>일간 乙 기준 시지 子 성립</td><td>실제 조력자 출현 보장 아님.</td></tr>
+                  <tr><td>홍염</td><td>원국에 없음 (午·申 부재)</td><td>매력·행실 판단 근거 낮음.</td></tr>
+                  <tr><td>귀문관살</td><td>원국 네 지지만으로 해당 쌍 없음</td><td>정신·건강 추론 미채택.</td></tr>
+                  <tr><td>공망</td><td>乙丑(甲子旬) → 戌亥 (원국에 없음)</td><td>재산·가족이 비었다는 뜻 아님.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          title: '📅 전체 대운표 (1991~2071) & 대운수 5 계산 근거',
+          html: `
+            <p style="margin-top:12px;">양년(丙) 남성 순행. 출생에서 다음 절입인 청명(1986.04.05 약 11:06 KST)까지 14일 11시간 6분 → 3일=1년 환산 시 약 4.82년(분 단위 1991.01.16 / 시지 단위 1991.01.22 전후).</p>
+            <div class="table-wrap">
+              <table class="toss-table">
+                <thead><tr><th>기간 (약)</th><th>대운</th><th>구조적 특징</th></tr></thead>
+                <tbody>
+                  <tr><td>1991~2001</td><td>壬辰 (정인)</td><td>학습·양육 환경 상징.</td></tr>
+                  <tr><td>2001~2011</td><td>癸巳 (편인)</td><td>해석·학습과 출력·외부 기준 유입.</td></tr>
+                  <tr><td>2011~2021</td><td>甲午 (겁재)</td><td>동기·경쟁과 표현·활동성, 子午沖 긴장.</td></tr>
+                  <tr><td>2021~2031</td><td><strong>乙未 (비견·현재)</strong></td><td>자기 기운 강화 + 丑未沖. 확장 욕구와 생활 합의 관리.</td></tr>
+                  <tr><td>2031~2041</td><td><strong>丙申 (상관·다음)</strong></td><td>표현 확대 + 정관·정인·정재 유입 + 寅申沖.</td></tr>
+                  <tr><td>2041~2051</td><td>丁酉 (식신)</td><td>생산 지속성과 卯酉沖 평가 기준 재조정.</td></tr>
+                  <tr><td>2051~2061</td><td>戊戌 (정재)</td><td>자원 배분·관리 상징.</td></tr>
+                  <tr><td>2061~2071</td><td>己亥 (편재)</td><td>자원과 관계의 재배치 상징.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          title: '🔗 참고 출처 26개 전체 보기',
+          html: `
+            <ol class="sources-ol">
+              ${SOURCES_26.map((s, i) => `
+                <li>
+                  <a href="${s.url}" target="_blank" rel="noopener noreferrer">[${String(i + 1).padStart(2, '0')}] ${s.title} ↗</a>
+                  <span class="source-type">${s.type}</span>
+                  <p class="source-note">${s.note}</p>
+                </li>
+              `).join('')}
+            </ol>
+          `
+        }
+      ];
+
+      const accList = document.getElementById('accordion-list');
+      ACCORDIONS.forEach((acc, idx) => {
+        const el = document.createElement('div');
+        el.className = 'accordion';
+        el.innerHTML = `
+          <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="acc-${idx}">
+            <span>${acc.title}</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-panel" id="acc-${idx}" hidden>${acc.html}</div>
+        `;
+        const btn = el.querySelector('.accordion-btn');
+        const panel = el.querySelector('.accordion-panel');
+        btn.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          panel.hidden = open;
+        });
+        accList.appendChild(el);
+      });
+
+      /* =========================================================
+         9. Header Controls, Scroll Spy & Back-to-Top
+      ========================================================= */
+      const spicyToggle = document.getElementById('spicy-toggle');
+      spicyToggle.addEventListener('click', () => {
+        const isOn = spicyToggle.getAttribute('aria-pressed') === 'true';
+        spicyToggle.setAttribute('aria-pressed', String(!isOn));
+        document.body.classList.toggle('hide-roast', isOn);
+        showToast(isOn ? '순한맛 모드로 바꿨어요' : '매운맛 모드를 켰어요');
+      });
+
+      document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+      const progressFill = document.getElementById('progress-fill');
+      const pillNav = document.getElementById('pill-nav');
+      const pillTabs = Array.from(document.querySelectorAll('.pill-tab'));
+      const sections = pillTabs.map(t => document.getElementById(t.getAttribute('href').slice(1))).filter(Boolean);
+      const backTop = document.getElementById('back-top');
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      let ticking = false;
+      function onScroll() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+        progressFill.style.width = `${pct}%`;
+        backTop.classList.toggle('show', window.scrollY > 500);
+
+        let activeId = sections[0]?.id || 'summary';
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= 150) activeId = sec.id;
+        }
+        pillTabs.forEach(tab => {
+          const match = tab.getAttribute('href') === `#${activeId}`;
+          tab.classList.toggle('active', match);
+          if (match) {
+            const left = tab.offsetLeft - pillNav.clientWidth / 2 + tab.clientWidth / 2;
+            pillNav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+          }
+        });
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
