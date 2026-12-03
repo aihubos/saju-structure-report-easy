@@ -1,0 +1,1 @@
+# saju-structure-report-easy
